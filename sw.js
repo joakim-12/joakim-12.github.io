@@ -1,11 +1,5 @@
-const CACHE_NAME = "campus-connect-2.27-pbljf";
+const CACHE_NAME = "campus-connect-2.97-pbljf";
 const MEDIA_CACHE_NAME = "campus-connect-media-v2";
-/* The app is a library now, not a viewer: statuses, stories and chat media
-   stay readable on a bus with no network. The pile is bounded by count and
-   by bytes, and a file that gets used moves to the fresh end, so eviction
-   trims the forgotten ones instead of the one opened every morning. */
-const MAX_MEDIA_ENTRIES = 700;
-const MAX_MEDIA_BYTES = 400 * 1024 * 1024;
 
 /* Inside the APK the pages, scripts and icons are already baked into the app
    bundle, so caching them here would only risk serving a stale build after an
@@ -32,31 +26,6 @@ function isSupabaseMedia(url) {
     return /^https?:$/.test(url.protocol) &&
         url.hostname.endsWith(".supabase.co") &&
         url.pathname.includes("/storage/");
-}
-
-let lastByteTrimAt = 0;
-
-async function trimMediaCache(cache) {
-    const keys = await cache.keys();          // oldest first; a touch re-appends
-    const overCount = Math.max(keys.length - MAX_MEDIA_ENTRIES, 0);
-    const doomed = keys.slice(0, overCount);  // the forgotten head dies first
-    const now = Date.now();
-    /* The byte pass reads every surviving response, so it runs on a clock,
-       not on every put: a scrolling feed should not spend its battery
-       weighing its own library. Sizes come from response.size, which the
-       engine knows even for no-cors copies that cannot read headers. */
-    if (now - lastByteTrimAt >= 30000) {
-        lastByteTrimAt = now;
-        const survivors = keys.slice(overCount);
-        const responses = await Promise.all(survivors.map((key) => cache.match(key)));
-        let bytes = 0;
-        for (let index = survivors.length - 1; index >= 0; index -= 1) {
-            const size = responses[index] ? responses[index].size : 0;
-            if (bytes + size > MAX_MEDIA_BYTES) doomed.push(survivors[index]);
-            else bytes += size;
-        }
-    }
-    if (doomed.length) await Promise.all(doomed.map((key) => cache.delete(key)));
 }
 
 async function touchMedia(cache, key, copy) {
@@ -134,7 +103,6 @@ async function cacheMedia(event, request, url) {
         if ((response.status === 200 && !response.headers.has("content-range")) || response.type === "opaque") {
             event.waitUntil(
                 cache.put(stableKey, response.clone())
-                    .then(() => trimMediaCache(cache))
             );
         }
         return response;

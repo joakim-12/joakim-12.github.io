@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#493fb5">
+    <meta name="theme-color" content="#1b1b35">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="campus connect">
     <meta name="description" content="The departments of your school inside the app: a hostel bed, a meal plan, the year's church programme and the class register.">
@@ -14,25 +14,25 @@
     <title>Campus services | campus connect</title>
     <style>
         :root {
-            color-scheme: light;
-            --page: #f2f0ff;
-            --panel: #fff;
-            --text: #1b1a35;
-            --muted: #667781;
-            --border: #dcd8f4;
-            --primary: #6254d9;
-            --input: #f2f0ff;
+            color-scheme: dark;
+            --page: #111225;
+            --panel: #1b1b35;
+            --text: #f4f3fa;
+            --muted: #aaaabd;
+            --border: #32324f;
+            --primary: #7765e8;
+            --input: #25253f;
         }
 
         body.dark-mode {
             color-scheme: dark;
-            --page: #111126;
-            --panel: #1b1a35;
-            --text: #dcd8f4;
-            --muted: #8696a0;
-            --border: #343252;
-            --primary: #6254d9;
-            --input: #24233e;
+            --page: #111225;
+            --panel: #1b1b35;
+            --text: #f4f3fa;
+            --muted: #aaaabd;
+            --border: #32324f;
+            --primary: #7765e8;
+            --input: #25253f;
         }
 
         * { box-sizing: border-box; }
@@ -137,10 +137,10 @@
         .uni-note { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 
         .kind-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-        .kind-men { background: color-mix(in srgb, #6254d9 16%, var(--panel)); color: #5345c6; }
+        .kind-men { background: color-mix(in srgb, #7765e8 16%, var(--panel)); color: #a394ff; }
         .kind-women { background: color-mix(in srgb, #c9457f 16%, var(--panel)); color: #a5306a; }
-        .kind-mixed { background: color-mix(in srgb, #6254d9 16%, var(--panel)); color: #5345c6; }
-        .kind-site { background: color-mix(in srgb, var(--primary) 16%, var(--panel)); color: #5345c6; }
+        .kind-mixed { background: color-mix(in srgb, #7765e8 16%, var(--panel)); color: #a394ff; }
+        .kind-site { background: color-mix(in srgb, var(--primary) 16%, var(--panel)); color: #a394ff; }
 
         .booking-guide { margin: 12px 0; line-height: 1.55; }
         .booking-guide ol { margin: 8px 0; padding-left: 22px; }
@@ -169,17 +169,19 @@
         .state { padding: 18px 4px; color: var(--muted); font-size: 14px; text-align: center; }
         .status { margin: 10px 0 0; font-size: 13px; }
         .status.error { color: #d12c2c; }
-        .status.success { color: #5345c6; }
+        .status.success { color: #a394ff; }
         .footnote { margin: 18px 0 8px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
         [hidden] { display: none !important; }
     </style>
-  <script type="module" crossorigin src="/assets/services-BLGeXhSa.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/index-GJ5PbhnZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabase-CGn_5gnq.js">
-  <link rel="modulepreload" crossorigin href="/assets/offline-banner-BB_xpNWU.js">
-  <link rel="modulepreload" crossorigin href="/assets/offline-store-DwnENRt3.js">
-  <link rel="modulepreload" crossorigin href="/assets/found-items-Crz8hm8Q.js">
-  <link rel="stylesheet" crossorigin href="/assets/offline-banner-BFBmpa7B.css">
+  <script type="module" crossorigin src="/assets/services-D9Vat1Sh.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-DaKOjhqt.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-1ExBtk0x.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-BsroaPdf.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabase-D6o4bOde.js">
+  <link rel="modulepreload" crossorigin href="/assets/offline-banner-WF-gBRW1.js">
+  <link rel="modulepreload" crossorigin href="/assets/offline-store-DjoQFWCz.js">
+  <link rel="modulepreload" crossorigin href="/assets/found-items-Cqp0YZpq.js">
+  <link rel="stylesheet" crossorigin href="/assets/offline-banner-Bag5Wzp0.css">
   <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
   <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
 </head>
@@ -515,8 +517,8 @@
     </main>
 
   <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-DheqyrVE.js"></script>
-  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/services-legacy-BZ_PHDgg.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-BNVdk_Zp.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/services-legacy-CQxXEX0e.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
 </body>
 
 </html>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#5751d8">
+    <meta name="theme-color" content="#1b1b35">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="campus connect">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,29 +15,29 @@
     <title>Chats | campus connect</title>
     <style>
         :root {
-            color-scheme: light;
-            --page: #efeae2;
-            --panel: #fff;
-            --text: #1b1a35;
-            --muted: #667781;
-            --border: #dcd8f4;
-            --primary: #6254d9;
-            --received: #ffffff;
-            --sent: #d9fdd3;
-            --input: #f2f0ff;
+            color-scheme: dark;
+            --page: #111225;
+            --panel: #1b1b35;
+            --text: #f4f3fa;
+            --muted: #aaaabd;
+            --border: #32324f;
+            --primary: #7765e8;
+            --received: #293645;
+            --sent: #2e5274;
+            --input: #25253f;
         }
 
         body.dark-mode {
             color-scheme: dark;
-            --page: #111126;
-            --panel: #1b1a35;
-            --text: #dcd8f4;
-            --muted: #8696a0;
-            --border: #343252;
-            --primary: #6254d9;
-            --received: #24233e;
-            --sent: #393083;
-            --input: #24233e;
+            --page: #111225;
+            --panel: #1b1b35;
+            --text: #f4f3fa;
+            --muted: #aaaabd;
+            --border: #32324f;
+            --primary: #7765e8;
+            --received: #293645;
+            --sent: #2e5274;
+            --input: #25253f;
         }
 
         * {
@@ -806,13 +806,36 @@
         }
 
         .conversation-preview {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 4px;
             overflow: hidden;
             margin-top: 6px;
             color: var(--muted);
             font-size: 12px;
+            min-width: 0;
+        }
+
+        .conversation-preview-text {
+            display: block;
+            flex: 0 1 auto;
+            min-width: 0;
+            overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .conversation-receipt {
+            flex: 0 0 auto;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .conversation-receipt.read {
+            color: #53bdeb;
         }
 
         .unread {
@@ -884,6 +907,86 @@
             background: rgb(0 0 0 / 65%);
         }
 
+        .call-surface-top {
+            position: relative;
+        }
+
+        #minimize-call-button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--panel);
+            color: var(--text);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .call-mini-bar {
+            position: fixed;
+            z-index: 1200;
+            right: 12px;
+            bottom: calc(82px + env(safe-area-inset-bottom));
+            left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--panel);
+            color: var(--text);
+            box-shadow: 0 5px 24px rgb(0 0 0 / 30%);
+        }
+
+        .call-mini-bar[hidden] { display: none; }
+        .call-mini-copy { display: grid; flex: 1; min-width: 0; gap: 2px; }
+        #call-mini-title, #call-mini-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #call-mini-title { font-weight: 700; }
+        #call-mini-status { color: var(--muted); font-size: 12px; }
+        .call-mini-bar button { padding: 8px 10px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; }
+        .call-mini-bar #end-mini-call-button { background: #d93025; }
+
+        html.in-call-pip body { overflow: hidden; background: #000; }
+        html.in-call-pip #call-dialog {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            max-width: none;
+            max-height: none;
+            flex-direction: column;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            border-radius: 0;
+            background: #000;
+        }
+        html.in-call-pip #call-dialog::backdrop { background: #000; }
+        html.in-call-pip .call-surface-top {
+            position: absolute;
+            z-index: 2;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 22px 8px 5px;
+            background: linear-gradient(transparent, rgb(0 0 0 / 72%));
+            color: #fff;
+            text-align: left;
+        }
+        html.in-call-pip .call-surface-top h2 { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+        html.in-call-pip #call-state, html.in-call-pip #call-network-line,
+        html.in-call-pip #minimize-call-button, html.in-call-pip .call-controls,
+        html.in-call-pip .call-meters, html.in-call-pip #remote-sound-chip { display: none !important; }
+        html.in-call-pip .call-videos { width: 100%; height: 100%; min-height: 0; flex: 1; border-radius: 0; }
+        html.in-call-pip .remote-video { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+
         .member-profile-dialog {
             position: relative;
             width: min(420px, calc(100vw - 28px));
@@ -909,7 +1012,7 @@
             padding: 12px 18px;
             border: none;
             border-radius: 12px;
-            background: var(--accent, #6254d9);
+            background: var(--accent, #7765e8);
             color: #fff;
             font-weight: 600;
             cursor: pointer;
@@ -1655,11 +1758,10 @@
             height: 100dvh;
             max-height: none;
             margin: 0;
-            padding: max(18px, env(safe-area-inset-top)) 18px
-                max(22px, env(safe-area-inset-bottom));
+            padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom);
             border: 0;
             border-radius: 0;
-            background: #111126;
+            background: #111225;
             color: #dcd8f4;
             grid-template-rows: auto 1fr auto;
         }
@@ -1678,6 +1780,14 @@
             margin: 0;
             font-size: 20px;
             font-weight: 600;
+        }
+
+        #call-title {
+            max-width: 100%;
+            padding: 0 48px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .call-surface-top .notice,
@@ -1784,7 +1894,7 @@
             padding: 0;
             border-radius: 50%;
             background: #f0f4f9;
-            color: #1b1a35;
+            color: #1b1b35;
             font: inherit;
             font-size: 10px;
             font-weight: 700;
@@ -1797,7 +1907,7 @@
         }
 
         .incoming-actions .accept-call {
-            background: #6254d9;
+            background: #7765e8;
             color: #fff;
         }
 
@@ -1835,6 +1945,44 @@
             background: #000;
             border-radius: 0;
         }
+
+        .call-voice-stage {
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 12px;
+            min-height: 0;
+            color: #fff;
+            text-align: center;
+        }
+
+        .call-voice-stage[hidden] { display: none; }
+        .call-dialog.voice-mode .call-videos { display: none; }
+        .call-dialog.voice-mode .call-voice-stage {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            left: 18px;
+            transform: translateY(-50%);
+        }
+        .call-voice-avatar {
+            display: grid;
+            place-items: center;
+            width: min(42vw, 190px);
+            height: min(42vw, 190px);
+            overflow: hidden;
+            border: 2px solid rgb(177 164 255 / 78%);
+            border-radius: 50%;
+            background: linear-gradient(145deg, #292744, #171726);
+            color: #e5e2ff;
+            font-size: clamp(42px, 11vw, 72px);
+            font-weight: 700;
+            box-shadow: 0 18px 48px rgb(0 0 0 / 28%);
+        }
+
+        .call-voice-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .call-voice-peer-name { margin: 8px 0 0; font-size: 24px; font-weight: 700; }
+        .call-voice-peer-status { margin: 0; color: #aebac1; font-size: 15px; }
 
         .remote-video {
             width: 100%;
@@ -2247,7 +2395,7 @@
             padding: 9px 12px;
             border: 1px solid #3b4a54;
             border-radius: 10px;
-            background: #1b1a35;
+            background: #1b1b35;
             color: #dcd8f4;
             font-size: 15px;
         }
@@ -2595,10 +2743,10 @@
         }
 
         .attach-icon.doc { background: #6c5ce7; }
-        .attach-icon.photo { background: #6254d9; }
+        .attach-icon.photo { background: #7765e8; }
         .attach-icon.camera { background: #e17076; }
-        .attach-icon.location { background: #6254d9; }
-        .attach-icon.contact { background: #6254d9; }
+        .attach-icon.location { background: #7765e8; }
+        .attach-icon.contact { background: #7765e8; }
         .attach-icon.poll { background: #f7b731; }
         .attach-icon.ghost { background: #4b6584; }
         .poll-card { display: grid; gap: 6px; margin-top: 6px; min-width: min(260px, 72vw); }
@@ -2624,7 +2772,7 @@
             transition: width 0.35s ease;
         }
         .poll-option .poll-label { position: relative; display: block; }
-        .poll-option.my-vote { border-color: #6254d9; font-weight: 600; }
+        .poll-option.my-vote { border-color: #7765e8; font-weight: 600; }
         .poll-total { font-size: 12px; opacity: 0.7; }
         .view-once-veil {
             display: inline-flex;
@@ -2686,6 +2834,7 @@
             max-width: 100vw;
             height: 100dvh;
             max-height: 100dvh;
+            overscroll-behavior: none;
         }
         #viewOnceViewer::backdrop { background: #000; }
         #viewOnceStage { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; padding: 16px; }
@@ -2696,6 +2845,11 @@
             display: flex;
             flex: 1;
             min-width: 0;
+            min-height: 58px;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #202a2e;
         }
 
         .message-attachment input {
@@ -2708,7 +2862,7 @@
         }
 
         .chat-compose {
-            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
             border-top: 1px solid var(--border);
         }
 
@@ -2732,40 +2886,42 @@
         .compose-form {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 8px;
         }
 
         .compose-form textarea {
             min-width: 0;
-            min-height: 48px;
+            min-height: 58px;
             max-height: 130px;
             flex: 1;
             resize: none;
-            padding: 12px 15px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: var(--input);
-            color: var(--text);
+            padding: 17px 96px 17px 50px;
+            border: 0;
+            border-radius: 0;
+            outline: 0;
+            background: transparent;
+            color: #f4f3fa;
+            line-height: 24px;
         }
 
         .compose-field textarea {
-            padding-right: 46px;
+            padding-right: 96px;
         }
 
         .emoji-toggle {
             position: absolute;
-            right: 6px;
-            bottom: 7px;
+            left: 7px;
+            bottom: 10px;
             display: inline-flex;
-            width: 32px;
-            height: 32px;
+            width: 38px;
+            height: 38px;
             align-items: center;
             justify-content: center;
             padding: 0;
             border: 0;
             border-radius: 50%;
             background: transparent;
-            color: var(--muted);
+            color: #aebac0;
             cursor: pointer;
         }
 
@@ -2827,6 +2983,9 @@
         }
 
         .camera-shortcut {
+            position: absolute;
+            z-index: 1;
+            right: 4px;
             display: inline-flex;
             width: 44px;
             height: 44px;
@@ -2837,22 +2996,22 @@
             border: 0;
             border-radius: 50%;
             background: transparent;
-            color: var(--primary);
+            color: #aebac0;
             cursor: pointer;
         }
 
         .voice-button {
             display: inline-flex;
-            width: 44px;
-            height: 44px;
-            flex: 0 0 44px;
+            width: 58px;
+            height: 58px;
+            flex: 0 0 58px;
             align-items: center;
             justify-content: center;
             padding: 0;
             border: 0;
             border-radius: 50%;
-            background: var(--primary);
-            color: #fff;
+            background: #fff;
+            color: #111;
             cursor: pointer;
         }
 
@@ -3060,6 +3219,12 @@
             cursor: pointer;
         }
 
+        .message-attachment { position: absolute; z-index: 1; right: 48px; color: #aebac0; font-size: 0; }
+        .message-attachment svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .camera-shortcut svg { width: 24px; height: 24px; }
+        .emoji-toggle svg { width: 25px; height: 25px; }
+        .send-button { background: #25d366; color: #071a10; }
+
         .send-button[hidden] {
             display: none;
         }
@@ -3177,7 +3342,7 @@
             min-width: 18px;
             padding: 1px 5px;
             border-radius: 999px;
-            background: #6254d9;
+            background: #7765e8;
             color: #fff;
             font-size: 10px;
             font-weight: 700;
@@ -3187,27 +3352,27 @@
 
         /* Blue-violet conversation palette. */
         :root {
-            --page: #f2f0ff;
-            --panel: #ffffff;
-            --text: #1b1a35;
-            --muted: #667781;
-            --border: #dcd8f4;
-            --primary: #5751d8;
-            --received: #ffffff;
-            --sent: #e6e2ff;
-            --input: #f3f1ff;
+            --page: #111225;
+            --panel: #1b1b35;
+            --text: #f4f3fa;
+            --muted: #aaaabd;
+            --border: #32324f;
+            --primary: #7765e8;
+            --received: #293645;
+            --sent: #2e5274;
+            --input: #25253f;
         }
 
         body.dark-mode {
-            --page: #111126;
-            --panel: #1b1a35;
-            --text: #dcd8f4;
-            --muted: #8696a0;
-            --border: #343252;
-            --primary: #aaa5ff;
-            --received: #24233e;
-            --sent: #373366;
-            --input: #24233e;
+            --page: #111225;
+            --panel: #1b1b35;
+            --text: #f4f3fa;
+            --muted: #aaaabd;
+            --border: #32324f;
+            --primary: #7765e8;
+            --received: #293645;
+            --sent: #2e5274;
+            --input: #25253f;
         }
 
         body {
@@ -3411,7 +3576,7 @@
         }
 
         .avatar {
-            background: linear-gradient(145deg, #8176e8, #5345c6);
+            background: linear-gradient(145deg, #8176e8, #a394ff);
         }
 
         .chat-header {
@@ -3451,12 +3616,9 @@
 
         .chat-messages {
             background-color: var(--page);
-            background-image: radial-gradient(rgb(89 130 160 / 8%) .75px, transparent .75px);
-            background-size: 18px 18px;
-        }
-
-        body.dark-mode .chat-messages {
-            background-image: radial-gradient(rgb(160 190 215 / 5%) .75px, transparent .75px);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2396a8bc' stroke-opacity='.09' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='35' cy='38' r='13'/%3E%3Cpath d='M29 36h1m10 0h1m-11 7q5 5 10 0M103 20l4 9 10 1-8 6 2 10-8-6-9 5 3-10-7-7 10-1zm73 31 13 8v15l-13 8-13-8V59zm-13 8 13 8 13-8M38 118q12-7 22 0l-3 14q-8 8-16 0zm5 5h1m10 0h1m-10 5q4 3 8 0m53 12 10-12 10 12v13h-20zm9-1v14m-43 34q-11-12 0-22 11 10 0 22zm-8-12q8 0 12 7m74 3 16-10 16 10-16 14zm0 0v14h32v-14m-61-56 4 8 9 1-7 6 2 9-8-5-8 5 3-9-7-6 9-1z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 220px 220px;
+            background-position: center top;
         }
 
         .bubble {
@@ -3810,21 +3972,226 @@
                 flex: 1 1 70px;
             }
         }
+        /* Roomier chat rows with the larger type and avatars from the reference. */
+        @media (max-width: 780px) {
+            .conversation-heading h1 {
+                font-size: 30px;
+                line-height: 1.2;
+                letter-spacing: -.55px;
+            }
+
+            .search-form .search {
+                min-height: 48px;
+                padding: 13px 16px 13px 46px;
+                font-size: 16px;
+            }
+
+            .search-form .search-submit {
+                left: 14px;
+                width: 21px;
+                height: 21px;
+            }
+
+            .conversation-list {
+                padding: 4px 10px 12px;
+            }
+
+            .conversation-list .conversation {
+                min-height: 88px;
+                padding: 11px 8px;
+                gap: 12px;
+                border-radius: 14px;
+            }
+
+            .conversation-list .avatar {
+                width: 62px;
+                height: 62px;
+                flex: 0 0 62px;
+                font-size: 20px;
+            }
+
+            .conversation-list .conversation-info {
+                min-width: 0;
+                align-self: center;
+            }
+
+            .conversation-list .conversation-top {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .conversation-list .conversation-name {
+                font-size: 17px;
+                line-height: 1.25;
+                font-weight: 700;
+            }
+
+            .conversation-list .conversation-preview,
+            .conversation-list .conversation-preview-text {
+                font-size: 15px;
+                line-height: 1.35;
+            }
+
+            .conversation-list .conversation-preview {
+                margin-top: 4px;
+            }
+
+            .conversation-list .conversation-time {
+                font-size: 13px;
+                line-height: 1.3;
+            }
+
+            .conversation-list .unread {
+                min-width: 22px;
+                min-height: 22px;
+                padding: 2px 7px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+            }
+
+            .student-directory-item:not(:last-child)::after {
+                margin-left: 82px;
+            }
+
+            .member-presence,
+            .student-controls {
+                padding-left: 82px;
+            }
+        }
+
+        /* Campus Connect call palette: near-black surfaces, violet controls, red hang-up. */
+        #incoming-call-dialog,
+        #call-dialog {
+            border-color: #6658c9;
+            background: #090a14;
+            color: #f5f3ff;
+            box-shadow: 0 24px 80px rgb(0 0 0 / 65%), 0 0 0 1px rgb(137 121 255 / 14%);
+        }
+
+        #incoming-call-dialog::backdrop,
+        #call-dialog::backdrop {
+            background: rgb(3 4 11 / 82%);
+            backdrop-filter: blur(8px);
+        }
+
+        #incoming-call-dialog .incoming-actions .accept-call,
+        #accept-call-button,
+        #end-and-accept-button {
+            border-color: #7665ee;
+            background: linear-gradient(135deg, #5948d4, #7565ed);
+            color: #fff;
+        }
+
+        #incoming-call-dialog .incoming-actions .decline-call,
+        #decline-call-button,
+        #end-call-button,
+        #call-dialog .end-call {
+            border-color: #f2535d;
+            background: linear-gradient(135deg, #c93446, #ef4a56);
+            color: #fff;
+        }
+
+        #call-dialog button:not(.end-call),
+        #incoming-call-dialog button:not(.decline-call):not(.accept-call) {
+            border-color: rgb(132 116 255 / 45%);
+            background-color: #19192d;
+            color: #e6e1ff;
+        }
+
+        #call-dialog .call-controls button:focus-visible,
+        #incoming-call-dialog button:focus-visible {
+            outline: 3px solid #9d91ff;
+            outline-offset: 3px;
+        }
+
+        /* Compact dark conversation layout, with the composer controls spaced
+           clear of the message placeholder on narrow phone screens. */
+        .chat-header { min-height: 72px; gap: 9px; padding: 8px 12px; background: #111820; }
+        .chat-header .back-button,
+        .chat-header .call-button,
+        .chat-header .settings-menu > summary {
+            display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center;
+            padding: 0; border: 1px solid rgb(255 255 255 / 7%); border-radius: 50%;
+            background: #202832; color: #f3f6fa;
+        }
+        .chat-header > .avatar { width: 46px; height: 46px; flex: 0 0 46px; }
+        .chat-header .chat-person { min-width: 0; padding: 5px 10px 5px 0; border-radius: 24px; background: #202832; }
+        .chat-header .chat-person h2 { margin: 0 0 2px; font-size: 15px; line-height: 1.2; }
+        .chat-header .chat-person p { min-height: 15px; color: #aeb9c5; font-size: 12px; line-height: 1.2; }
+        .chat-header .call-actions { gap: 4px; }
+        .chat-header .call-button svg { width: 20px; height: 20px; }
+        .chat-header .settings-menu { flex: 0 0 auto; }
+        .chat-header .settings-menu > summary { list-style: none; cursor: pointer; }
+        .chat-header .settings-menu > summary::-webkit-details-marker { display: none; }
+        .chat-header .settings-menu > summary span { display: none; }
+        .chat-header .settings-menu > summary svg { width: 21px; height: 21px; }
+        .chat-messages {
+            gap: 11px; padding: 16px 14px; background-color: #111820;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%2397a6b5' stroke-opacity='.09' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 28c8-10 20-10 25 0 4 8-1 17-13 23-12-6-17-15-12-23zm62 8 6 8 8-2-5 7 5 7-9-2-6 8v-10l-8-4 9-3zm66 2c-12-14-29 3-16 16l15 13 15-13c13-13-4-30-16-16zM23 106c2-12 14-17 22-8l8 11-10 11-16-2zm73-1c8-12 20-12 28 0-8 13-20 13-28 0zm48 30 9-12 9 12-9 14zM20 158h20m-10-10v20m65-3c0-12 18-12 18 0s-18 12-18 0z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 180px 180px;
+        }
+        .empty-state.chat-welcome {
+            display: flex; width: min(100%, 330px); min-height: 330px; flex-direction: column;
+            align-items: center; justify-content: center; gap: 12px; margin: auto; padding: 22px;
+            border: 1px solid rgb(255 255 255 / 5%); border-radius: 28px;
+            background: rgb(39 51 64 / 82%); color: #f3f6fa; line-height: 1.35;
+        }
+        .chat-welcome strong { font-size: 16px; }
+        .chat-welcome p { max-width: 250px; margin: 0; color: #eef2f7; }
+        .chat-welcome-greeting {
+            display: grid; width: 126px; height: 126px; place-items: center; border: 0; border-radius: 50%;
+            background: transparent; font-size: 86px; cursor: pointer; filter: drop-shadow(0 7px 7px rgb(0 0 0 / 18%));
+        }
+        .chat-compose { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); border-top: 0; background: #111820; }
+        #message-notice:empty, #calls-notice:empty { display: none; }
+        .compose-field { min-height: 54px; border: 1px solid rgb(255 255 255 / 8%); background: #202832; }
+        #message-input { min-height: 52px; padding: 13px 92px 13px 58px; font-size: 16px; line-height: 24px; }
+        .emoji-toggle { bottom: 7px; left: 8px; width: 42px; height: 34px; border: 1px solid #8d9aaa; border-radius: 8px; color: #dfe7ef; font-size: 12px; font-weight: 750; letter-spacing: -.03em; }
+        .message-attachment { right: 48px; }
+        .camera-shortcut { display: none; }
+        .voice-button { width: 54px; height: 54px; flex-basis: 54px; background: #7765e8; color: #fff; }
+        .emoji-picker {
+            display: flex; max-height: min(48dvh, 420px); flex-direction: column; gap: 8px; margin: 8px 0 0;
+            padding: 10px; overflow: hidden; border: 0; border-radius: 20px 20px 0 0; background: #202832; color: #eef2f7;
+        }
+        .emoji-picker[hidden] { display: none; }
+        .emoji-picker-search[hidden], .emoji-picker-grid[hidden], .emoji-category-row[hidden], .gif-picker-panel[hidden] { display: none; }
+        .emoji-picker-search { width: 100%; min-height: 42px; padding: 0 14px; border: 0; border-radius: 24px; outline: 0; background: #303b47; color: #f5f7fa; font: inherit; }
+        .emoji-picker-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; }
+        .emoji-picker .emoji-grid-item { display: grid; min-width: 0; min-height: 42px; place-items: center; padding: 2px; border: 0; border-radius: 9px; background: transparent; color: inherit; font-size: 29px; cursor: pointer; }
+        .emoji-picker .emoji-grid-item:active { background: #354250; }
+        .emoji-picker-tabs { display: flex; justify-content: center; gap: 2px; padding: 4px; border: 1px solid #465260; border-radius: 28px; background: #1a222c; }
+        .emoji-picker-tabs button { flex: 1; padding: 9px 10px; border: 0; border-radius: 22px; background: transparent; color: #b9c2cc; font: inherit; cursor: pointer; }
+        .emoji-picker-tabs button[aria-selected="true"] { background: #303b47; color: #f5f7fa; }
+        .emoji-category-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+        .emoji-category-row button { flex: 0 0 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #b9c2cc; font-size: 20px; cursor: pointer; }
+        .emoji-category-row button[aria-pressed="true"] { background: #354250; }
+        .gif-picker-panel { display: flex; min-height: 130px; min-width: 0; flex: 1; flex-direction: column; gap: 8px; color: #c3ccd6; text-align: center; }
+        .gif-picker-status { min-height: 20px; margin: 0; color: #b9c2cc; font-size: 13px; }
+        .gif-picker-results { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow-y: auto; overscroll-behavior: contain; }
+        .gif-picker-results:empty { display: none; }
+        .gif-picker-panel .gif-result { min-width: 0; min-height: 82px; max-height: 130px; overflow: hidden; padding: 0; border: 1px solid rgb(255 255 255 / 9%); border-radius: 10px; background: #303b47; cursor: pointer; }
+        .gif-picker-panel .gif-result img { display: block; width: 100%; height: 100%; min-height: 82px; max-height: 130px; object-fit: cover; }
+        .gif-picker-panel .gif-result:disabled { opacity: .55; }
+        .gif-picker-attribution { flex: 0 0 auto; color: #8d9aaa; font-size: 11px; text-align: right; }
+        .bubble.sticker-message { padding: 2px 6px; border: 0; background: transparent !important; box-shadow: none; }
+        .sticker-message .sticker-content { font-size: 52px; line-height: 1.15; }
+        @media (max-width: 520px) {
+            .chat-header { min-height: 64px; gap: 6px; padding: 7px 8px; }
+            .chat-header .back-button, .chat-header .call-button, .chat-header .settings-menu > summary { width: 38px; height: 38px; flex-basis: 38px; }
+            .chat-header > .avatar { width: 42px; height: 42px; flex-basis: 42px; }
+            .chat-header .chat-person { flex: 1 1 0; }
+            .chat-header .chat-person h2 { font-size: 14px; }
+            .chat-header .chat-person p { font-size: 11px; }
+            .chat-header #call-actions { gap: 2px; }
+            .chat-welcome { min-height: 300px; }
+        }
     </style>
-  <script type="module" crossorigin src="/assets/messages-ue7IcH0Q.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/index-GJ5PbhnZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabase-CGn_5gnq.js">
-  <link rel="modulepreload" crossorigin href="/assets/offline-banner-BB_xpNWU.js">
-  <link rel="modulepreload" crossorigin href="/assets/profile-identity-xYECibgt.js">
-  <link rel="modulepreload" crossorigin href="/assets/chat-organize-RACOswDj.js">
-  <link rel="modulepreload" crossorigin href="/assets/_commonjsHelpers-Cpj98o6Y.js">
-  <link rel="modulepreload" crossorigin href="/assets/media-eQG2xlNi.js">
-  <link rel="modulepreload" crossorigin href="/assets/media-save-Uio-4b8Q.js">
-  <link rel="modulepreload" crossorigin href="/assets/voice-player-QsUdPYen.js">
-  <link rel="modulepreload" crossorigin href="/assets/staff-verification-BllWM_JZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/member-view-CKKBednP.js">
-  <link rel="modulepreload" crossorigin href="/assets/offline-store-DwnENRt3.js">
-  <link rel="stylesheet" crossorigin href="/assets/offline-banner-BFBmpa7B.css">
+  <script type="module" crossorigin src="/assets/messages-CwO4thOX.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-DaKOjhqt.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-BsroaPdf.js">
   <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
   <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
 </head>
@@ -3978,9 +4345,9 @@
                     <details class="settings-menu">
                         <summary aria-label="Settings" data-i18n-aria-label="Settings" title="Settings"
                             data-i18n-title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="12" r="3" />
-                                <path
-                                    d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a7.5 7.5 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a7.5 7.5 0 0 1-1.8-1l-1.7.6-1.4-2.4 1.4-1.1a7.4 7.4 0 0 1 0-2.1l-1.4-1.1 1.4-2.4 1.7.6a7.5 7.5 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a7.5 7.5 0 0 1 1.8 1l1.7-.6 1.4 2.4-1.4 1.1a7.4 7.4 0 0 1 0 2.1Z" />
+                                <circle cx="5" cy="12" r="1.6" />
+                                <circle cx="12" cy="12" r="1.6" />
+                                <circle cx="19" cy="12" r="1.6" />
                             </svg><span data-i18n="Settings">Settings</span></summary>
                         <div class="settings-panel">
                             <label for="language-selector" hidden data-i18n="Language">Language</label>
@@ -4009,9 +4376,9 @@
                                 data-i18n="🌙 Night Mode">🌙 Night Mode</button>
                             <button id="biometric-lock-toggle" class="theme-button" type="button" hidden>Turn on
                                 fingerprint / face lock</button>
-                            <small>Optional: lock Campus Connect with the fingerprint or face unlock already set up on
-                                this phone. Android decides which enrolled method is available to apps; a PIN is offered
-                                when biometrics are unavailable. Your biometric data stays on the phone.</small>
+                            <small>Set up a fingerprint or face first in phone Settings → Security &amp; privacy.
+                                Campus Connect asks Android to verify it; biometric data stays on this phone. You can use
+                                a Campus Connect PIN instead.</small>
                             <a href="/#profile" data-i18n="Privacy & contact settings">Privacy &amp; contact
                                 settings</a>
                             <button id="install-app-button" class="theme-button" type="button" data-install-app
@@ -4043,7 +4410,7 @@
                                     <div class="chat-colours-swatches" id="chat-colours-swatches"></div>
                                     <div class="chat-colours-custom">
                                         <label for="chat-colour-picker" data-i18n="Pick any colour">Pick any colour</label>
-                                        <input id="chat-colour-picker" type="color" value="#6254d9">
+                                        <input id="chat-colour-picker" type="color" value="#7765e8">
                                         <button id="chat-colours-apply" class="theme-button" type="button"
                                             data-i18n="Use this colour">Use this colour</button>
                                     </div>
@@ -4120,29 +4487,25 @@
                             data-i18n-aria-label="Save edit">✓</button>
                     </div>
                     <form class="compose-form" id="message-form">
-                        <button id="attach-button" class="message-attachment" type="button" aria-label="Attach"
-                            data-i18n-aria-label="Attach" aria-expanded="false" title="Attach"
-                            data-i18n-title="Attach" disabled>＋</button>
                         <div class="compose-field">
                             <label for="message-input" hidden data-i18n="Write a message">Write a message</label>
-                            <textarea id="message-input" placeholder="Write a message..."
-                                data-i18n-placeholder="Write a message..." rows="1" maxlength="5000" disabled></textarea>
-                            <button id="emoji-toggle" class="emoji-toggle" type="button" aria-label="Stickers and emoji"
-                                data-i18n-aria-label="Stickers and emoji" title="Stickers and emoji"
-                                data-i18n-title="Stickers and emoji" disabled>
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
-                                </svg>
+                            <button id="emoji-toggle" class="emoji-toggle" type="button" aria-label="GIFs, emoji and stickers"
+                                data-i18n-aria-label="GIFs, emoji and stickers" title="GIFs, emoji and stickers"
+                                data-i18n-title="GIFs, emoji and stickers" disabled>
+                                <span aria-hidden="true">GIF</span>
+                            </button>
+                            <textarea id="message-input" placeholder="Message"
+                                data-i18n-placeholder="Message" rows="1" maxlength="5000" disabled></textarea>
+                            <button id="attach-button" class="message-attachment" type="button" aria-label="Attach"
+                                data-i18n-aria-label="Attach" aria-expanded="false" title="Attach"
+                                data-i18n-title="Attach" disabled>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7L9.4 17.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+                            </button>
+                            <button id="camera-shortcut" class="camera-shortcut" type="button" aria-label="Camera"
+                                data-i18n-aria-label="Camera" title="Camera" data-i18n-title="Camera" disabled>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3L9 6h6l2 2.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
                             </button>
                         </div>
-                        <button id="camera-shortcut" class="camera-shortcut" type="button" aria-label="Camera"
-                            data-i18n-aria-label="Camera" title="Camera" data-i18n-title="Camera" disabled>
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 8.5h3L9 6h6l2 2.5h3v10.5H4z" />
-                                <circle cx="12" cy="13.5" r="3.2" />
-                            </svg>
-                        </button>
                         <button id="start-voice-recording" class="voice-button" type="button"
                             aria-label="Record voice message" data-i18n-aria-label="Record voice message"
                             title="Hold to record a voice message" data-i18n-title="Hold to record a voice message" disabled>
@@ -4459,6 +4822,7 @@
     </dialog>
     <dialog id="call-dialog" class="call-dialog" aria-labelledby="call-title">
         <div class="call-surface-top">
+            <button id="minimize-call-button" type="button" aria-label="Minimize call">−</button>
             <h2 id="call-title" data-i18n="Call">Call</h2>
             <p id="call-state" class="notice" role="status"></p>
             <p id="call-network-line" class="call-network-line" role="status" hidden></p>
@@ -4466,6 +4830,11 @@
         <div class="call-videos">
             <video id="remote-video" class="remote-video" autoplay playsinline muted></video>
             <video id="local-video" class="local-video" autoplay playsinline muted></video>
+        </div>
+        <div id="call-voice-stage" class="call-voice-stage" hidden>
+            <div id="call-voice-avatar" class="call-voice-avatar" aria-hidden="true">CC</div>
+            <h3 id="call-voice-peer-name" class="call-voice-peer-name"></h3>
+            <p id="call-voice-peer-status" class="call-voice-peer-status"></p>
         </div>
         <audio id="remote-audio" autoplay></audio>
         <div class="call-meters" id="call-meters" hidden>
@@ -4490,6 +4859,14 @@
             <button id="end-call-button" class="end-call" type="button" data-i18n="End">End</button>
         </div>
     </dialog>
+    <div id="call-mini-bar" class="call-mini-bar" hidden>
+        <div class="call-mini-copy">
+            <span id="call-mini-title"></span>
+            <span id="call-mini-status"></span>
+        </div>
+        <button id="return-to-call-button" type="button">Return</button>
+        <button id="end-mini-call-button" type="button" aria-label="End call">×</button>
+    </div>
     <dialog id="notes-dialog" class="sheet-dialog notes-dialog" aria-labelledby="notes-title">
         <h3 id="notes-title" data-i18n="Shared notes">Shared notes</h3>
         <canvas id="notes-canvas" class="notes-canvas" aria-label="Notes board"
@@ -4574,14 +4951,6 @@
             <button id="clear-call-history-button" class="secondary-action" type="button"
                 data-i18n="Clear recent calls">Clear recent calls</button>
         </div>
-        <div class="dial-row">
-            <button id="plain-mic-button" class="secondary-action" type="button" aria-pressed="false"
-                data-i18n="Microphone without call processing">Microphone without call processing</button>
-        </div>
-        <p class="dial-result" id="plain-mic-hint"
-            data-i18n="Turn this on if nobody hears you in a call. The next call opens the microphone the plain way, with no echo cancelling.">
-            Turn this on if nobody hears you in a call. The next call opens the microphone the plain way, with no
-            echo cancelling.</p>
         <div class="dial-row">
             <button id="call-meter-button" class="secondary-action" type="button" aria-pressed="false"
                 data-i18n="Show a sound meter in calls">Show a sound meter in calls</button>
@@ -4784,11 +5153,10 @@
             window.setTimeout(speak, 30000);
         })();
     </script>
-
-
+
   <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-DheqyrVE.js"></script>
-  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/messages-legacy-DCUdkucZ.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-BNVdk_Zp.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/messages-legacy-bHowygDz.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
 </body>
 
 </html>

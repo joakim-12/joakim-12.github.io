@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#5751d8">
+  <meta name="theme-color" content="#1b1b35">
   <meta name="app-public-url" content="https://joakim-12.github.io">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="campus connect">
@@ -15,21 +15,21 @@
 
   <style>
     :root {
-      --blue: #6254d9;
-      --background: #f2f0ff;
-      --surface: #ffffff;
-      --text: #1b1a35;
-      --muted: #667781;
-      --border: #dcd8f4;
+      --blue: #7765e8;
+      --background: #111225;
+      --surface: #1b1b35;
+      --text: #f4f3fa;
+      --muted: #aaaabd;
+      --border: #32324f;
     }
 
     body.dark {
-      --blue: #6254d9;
-      --background: #111126;
-      --surface: #1b1a35;
-      --text: #dcd8f4;
-      --muted: #8696a0;
-      --border: #343252;
+      --blue: #7765e8;
+      --background: #111225;
+      --surface: #1b1b35;
+      --text: #f4f3fa;
+      --muted: #aaaabd;
+      --border: #32324f;
     }
 
     * {
@@ -184,6 +184,11 @@
       cursor: not-allowed;
     }
 
+    .danger-action {
+      background: #b4232f;
+      border: 1px solid #e5484d;
+    }
+
     .secondary {
       background: var(--background);
       color: var(--text);
@@ -289,6 +294,10 @@
       color: #e53935;
     }
 
+    .service-paused {
+      color: var(--muted);
+    }
+
     .success {
       color: #16803c;
     }
@@ -326,10 +335,10 @@
       height: 72px;
       place-items: center;
       overflow: hidden;
-      border: 3px solid #7b6df0;
+      border: 3px solid #9a8bff;
       border-radius: 50%;
-      background: #e9e6ff;
-      color: #5345c6;
+      background: #262440;
+      color: #a394ff;
       font-size: 24px;
       font-weight: bold;
     }
@@ -391,8 +400,8 @@
     .post-media-track::-webkit-scrollbar { display: none; }
     .post-media-slide { position: relative; flex: 0 0 100%; min-width: 100%; scroll-snap-align: start; }
     .post-media-slide img, .post-media-slide video { display: block; width: 100%; max-height: 74vh; aspect-ratio: 4 / 5; object-fit: contain; background: #080812; }
-    .post-media-count { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 9px; border-radius: 999px; background: #111126b8; color: #fff; font-size: 12px; font-weight: 700; }
-    .post-media-nav { position: absolute; z-index: 2; top: 50%; display: grid; width: 32px; height: 32px; place-items: center; padding: 0 0 3px; border: 0; border-radius: 50%; background: #11112699; color: #fff; font-size: 27px; line-height: 1; transform: translateY(-50%); cursor: pointer; }
+    .post-media-count { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 9px; border-radius: 999px; background: #111225b8; color: #fff; font-size: 12px; font-weight: 700; }
+    .post-media-nav { position: absolute; z-index: 2; top: 50%; display: grid; width: 32px; height: 32px; place-items: center; padding: 0 0 3px; border: 0; border-radius: 50%; background: #11122599; color: #fff; font-size: 27px; line-height: 1; transform: translateY(-50%); cursor: pointer; }
     .post-media-prev { left: 9px; }
     .post-media-next { right: 9px; }
     .post-media-dots { position: absolute; z-index: 2; right: 0; bottom: 10px; left: 0; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
@@ -403,8 +412,23 @@
     .post-media-previews { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; }
     .post-media-preview { position: relative; width: 76px; height: 96px; flex: 0 0 76px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--background); }
     .post-media-preview img, .post-media-preview video { width: 100%; height: 100%; object-fit: cover; }
-    .post-media-preview-number { position: absolute; bottom: 5px; left: 5px; padding: 2px 6px; border-radius: 999px; background: #111126bf; color: #fff; font-size: 11px; }
-    .post-media-preview-remove { position: absolute; top: 4px; right: 4px; display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #111126d9; color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+    .post-media-preview-number { position: absolute; bottom: 5px; left: 5px; padding: 2px 6px; border-radius: 999px; background: #111225bf; color: #fff; font-size: 11px; }
+    .post-media-preview-remove { position: absolute; top: 4px; right: 4px; display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #111225d9; color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+    .post-media-preview-edit { position: absolute; right: 4px; bottom: 4px; padding: 4px 7px; border: 0; border-radius: 999px; background: #111225e8; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .media-editor-dialog { width: min(560px, calc(100vw - 24px)); max-height: min(92dvh, 820px); overflow-y: auto; padding: 18px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); }
+    .media-editor-dialog::backdrop { background: rgb(0 0 0 / 72%); }
+    .media-editor-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+    .media-editor-title h2 { margin: 0; font-size: 20px; }
+    .media-editor-close { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--background); color: var(--text); font-size: 22px; cursor: pointer; }
+    .media-editor-preview { display: grid; min-height: 170px; max-height: 44dvh; place-items: center; overflow: hidden; border-radius: 14px; background: #080812; }
+    .media-editor-preview img, .media-editor-preview video { display: block; max-width: 100%; max-height: 44dvh; object-fit: contain; transition: filter .12s ease, transform .12s ease; }
+    .media-editor-controls { display: grid; gap: 10px; margin: 16px 0; }
+    .media-editor-range { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 10px; font-size: 13px; }
+    .media-editor-range input { margin: 0; padding: 0; }
+    .media-editor-range output { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .media-editor-actions { display: flex; gap: 10px; align-items: center; }
+    .media-editor-actions button { flex: 1; min-height: 46px; }
+    .media-editor-brand-note { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.45; }
     .post-video-mute {
       position: absolute;
       right: 10px;
@@ -521,7 +545,7 @@
 
     .bottom-nav a:hover,
     .bottom-nav a.active {
-      color: #6254d9;
+      color: #7765e8;
     }
 
     .bottom-nav svg {
@@ -536,21 +560,21 @@
 
     /* Instagram surfaces: white/black page, hairline dividers, blue accent. */
     :root {
-      --blue: #6254d9;
-      --background: #f6f4ff;
-      --surface: #ffffff;
-      --text: #111126;
-      --muted: #737373;
-      --border: #dcd8f4;
+      --blue: #7765e8;
+      --background: #111225;
+      --surface: #1b1b35;
+      --text: #f4f3fa;
+      --muted: #aaaabd;
+      --border: #32324f;
     }
 
     body.dark {
-      --blue: #6254d9;
-      --background: #111126;
-      --surface: #1b1a35;
-      --text: #ffffff;
-      --muted: #a8a8a8;
-      --border: #343252;
+      --blue: #7765e8;
+      --background: #111225;
+      --surface: #1b1b35;
+      --text: #f4f3fa;
+      --muted: #aaaabd;
+      --border: #32324f;
     }
 
     body {
@@ -572,7 +596,37 @@
     .container { width: min(720px, 94%); margin-top: 28px; }
     .card { border-color: var(--border); border-radius: 16px; box-shadow: 0 4px 18px rgb(28 48 66 / 5%); }
     #authSection { max-width: 580px; margin: 32px auto; padding: 24px; padding: clamp(20px, 5vw, 38px); }
-    .auth-entry { display: flex; gap: 10px; justify-content: center; max-width: 580px; margin: 18px auto 0; }
+    .auth-entry { display: grid; gap: 12px; max-width: 580px; margin: 18px auto 0; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+    .auth-entry h2 { margin: 0; font-size: clamp(23px, 4vw, 30px); }
+    .auth-entry p { margin: 0; }
+    .auth-entry form { display: grid; gap: 12px; }
+    .auth-entry .phone-input-row input { min-width: 0; }
+    .auth-entry button { width: 100%; }
+    .auth-entry-alternatives { display: flex; flex-wrap: wrap; gap: 8px; }
+    html:has(body.auth-start-screen), body.auth-start-screen { min-height: 100dvh; overflow: hidden; padding: 0; background: #111225; color: #f4f3fa; }
+    body.auth-start-screen > header { display: none; }
+    body.auth-start-screen > main.container { width: 100%; height: 100dvh; min-height: 100dvh; margin: 0; padding: 0; }
+    body.auth-start-screen #authEntry { grid-template-rows: 1fr; align-content: stretch; width: 100%; max-width: none; height: 100dvh; min-height: 100dvh; margin: 0; padding: max(24px, env(safe-area-inset-top)) 26px max(24px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: #111225; color: #f4f3fa; }
+    body.auth-start-screen #authEntry > [hidden] { display: none !important; }
+    body.auth-start-screen .auth-entry p { color: #aeb8bd; }
+    .auth-welcome { display: grid; height: 100%; min-height: 0; grid-template-rows: 1fr auto 1fr auto; align-items: center; justify-items: center; text-align: center; }
+    .auth-welcome img { grid-row: 2; width: 76px; height: 76px; border-radius: 20px; }
+    .auth-welcome-copy { grid-row: 3; align-self: center; max-width: 390px; }
+    .auth-welcome-copy h2 { margin-bottom: 18px; font-size: 28px; font-weight: 400; }
+    .auth-welcome-copy a { color: #8fc9f6; font-weight: 700; }
+    #agreeContinueButton, #phoneStartSubmit { border: 0; border-radius: 999px; background: #7765e8; color: #08110a; font-weight: 700; }
+    #agreeContinueButton { grid-row: 4; align-self: end; max-width: 460px; padding: 16px 22px; }
+    .phone-entry-stage { display: grid; height: 100%; min-height: 0; align-content: start; gap: 18px; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 88px; }
+    .phone-entry-top { display: flex; align-items: center; justify-content: space-between; }
+    .phone-entry-top button { width: auto; border: 0; background: transparent; color: #f4f3fa; font-size: 24px; }
+    .phone-entry-stage h2 { margin: 12px 0 0; text-align: center; font-size: 25px; font-weight: 400; }
+    .phone-entry-stage > p { margin: -12px auto 0 !important; max-width: 430px; text-align: center; }
+    body.auth-start-screen .phone-entry-stage input { min-height: 50px; border: 0; border-bottom: 2px solid #7765e8; border-radius: 0; background: transparent; color: #fff; }
+    body.auth-start-screen .phone-entry-stage input:focus { outline: none; box-shadow: 0 2px #7765e8; }
+    #phoneStartSubmit { position: fixed; z-index: 20; right: 26px; bottom: max(24px, env(safe-area-inset-bottom)); left: 26px; width: calc(100% - 52px); padding: 16px 22px; }
+    body.auth-start-screen .auth-entry-alternatives { justify-content: center; }
+    body.auth-start-screen .auth-entry-alternatives button { width: auto; border: 0; background: transparent; color: #8fc9f6; }
+    @media (max-width: 480px) { body.auth-start-screen > main.container { width: 100%; } }
     .auth-entry button { border: 1px solid var(--blue); border-radius: 999px; background: var(--blue); color: #fff; padding: 10px 22px; font: inherit; cursor: pointer; }
     .auth-entry button.secondary { background: transparent; color: var(--blue); }
     #authSection .auth-close { float: right; margin: -8px -8px 0 0; border: 0; background: transparent; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
@@ -599,14 +653,11 @@
     .story-ring.seen { background: var(--border); }
     .story-thumb { display: grid; width: 100%; height: 100%; place-items: center; overflow: hidden; border: 3px solid var(--surface); border-radius: 50%; background: color-mix(in srgb, var(--text) 10%, var(--surface)); color: var(--text); font-size: 23px; font-weight: 600; }
     .story-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .story-add-badge { position: absolute; right: -2px; bottom: 3px; display: grid; width: 22px; height: 22px; place-items: center; border: 2.5px solid var(--surface); border-radius: 50%; background: #6254d9; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
+    .story-add-badge { position: absolute; right: -2px; bottom: 3px; display: grid; width: 22px; height: 22px; place-items: center; border: 2.5px solid var(--surface); border-radius: 50%; background: #7765e8; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; }
     .story-label { width: 100%; overflow: hidden; color: var(--text); font-size: 13px; font-weight: 500; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Instagram-style full-screen status viewer (dark like Instagram). */
-    .story-viewer--full { width: min(420px, 100vw); height: min(100dvh, 880px); max-height: none; margin: auto; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #000; color: #fff; }
-    @media (min-width: 520px) {
-      .story-viewer--full { border-radius: 12px; }
-    }
+    .story-viewer--full { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #000; color: #fff; }
     .story-viewer--full::backdrop { background: rgb(0 0 0 / 82%); }
     .story-shell { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
     .story-stage { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-items: center; overflow: hidden; }
@@ -621,7 +672,7 @@
     .story-bar.active > i { animation: story-fill var(--story-duration, 6s) linear forwards; }
     @keyframes story-fill { to { transform: scaleX(1); } }
     .story-head { position: absolute; top: 18px; right: 0; left: 0; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; background: linear-gradient(rgb(0 0 0 / 62%), transparent); }
-    .story-head-thumb { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; overflow: hidden; border-radius: 50%; background: #343252; color: #fff; font-size: 14px; font-weight: 700; }
+    .story-head-thumb { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; overflow: hidden; border-radius: 50%; background: #32324f; color: #fff; font-size: 14px; font-weight: 700; }
     .story-head-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .story-head-meta { display: grid; flex: 1; min-width: 0; margin-right: auto; gap: 1px; }
     .story-head-name { overflow: hidden; font-size: 16px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 6px rgb(0 0 0 / 55%); }
@@ -643,26 +694,44 @@
     .story-side--prev .story-side-icon { left: 10px; }
     .story-side--next .story-side-icon { right: 10px; }
     .story-side:hover .story-side-icon { background: rgb(254 254 254 / 34%); }
-    .story-footer { position: absolute; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(0 0 0 / 82%)); }
+    .story-footer { position: absolute; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 24px 12px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(0 0 0 / 88%) 34%); }
     .story-footer[hidden] { display: none; }
-    .story-like-btn { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 8px 10px; border: 0; border-radius: 20px; background: rgb(255 255 255 / 14%); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .story-like-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .story-like-btn[hidden], .story-share-btn[hidden], .story-quick-reaction[hidden], .story-reply-form[hidden] { display: none; }
+    .story-like-btn, .story-share-btn, .story-quick-reaction { display: grid; width: 48px; height: 48px; flex: 0 0 48px; padding: 0; place-items: center; border: 0; border-radius: 50%; background: rgb(21 27 31 / 92%); color: #fff; cursor: pointer; }
+    .story-like-btn svg, .story-share-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .story-like-btn.liked { color: #ff2d55; }
     .story-like-btn.liked svg { fill: #ff2d55; stroke: #ff2d55; }
     .story-like-count { min-width: 8px; }
-    .story-footer { position: relative; }
-    .story-react-btn { display: inline-flex; align-items: center; padding: 8px 6px; border: 0; background: transparent; font-size: 22px; cursor: pointer; color: inherit; }
+    .story-like-count { position: absolute; right: 0; bottom: -13px; left: 0; font-size: 11px; line-height: 1; text-align: center; }
+    .story-like-btn, .story-share-btn { position: relative; }
+    .story-reply-form { order: 1; }
+    .story-quick-reaction { order: 2; }
+    .story-share-btn { order: 3; }
+    .story-like-btn { order: 4; }
+    .story-share-btn:hover, .story-quick-reaction:hover, .story-like-btn:hover { filter: brightness(1.16); }
+    .story-viewers-button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid rgb(255 255 255 / 34%); border-radius: 999px; background: rgb(0 0 0 / 35%); color: #fff; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+    .story-viewers-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .story-viewers-button[hidden] { display: none; }
+    .story-viewer-row { display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 7px 6px; }
+    .story-viewer-avatar { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--blue) 25%, var(--surface)); color: var(--text); font-size: 15px; font-weight: 700; }
+    .story-viewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .story-viewer-details { display: grid; flex: 1; min-width: 0; gap: 3px; }
+    .story-viewer-name { overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .story-viewer-time { color: var(--muted); font-size: 12px; }
+    .story-react-btn { display: none; }
+    .story-quick-reaction { font-size: 23px; line-height: 1; }
     .story-reaction-row { position: absolute; left: 50%; transform: translateX(-50%); bottom: 74px; display: flex; gap: 4px; background: rgba(0, 0, 0, 0.6); padding: 6px 10px; border-radius: 999px; z-index: 5; }
     .story-reaction-row[hidden] { display: none; }
     .story-reaction-row button { border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; padding: 2px 4px; }
     .story-reaction-row button.mine { outline: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; }
-    .story-reply-form { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
-    .story-reply-input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid rgb(255 255 255 / 42%); border-radius: 22px; background: rgb(0 0 0 / 40%); color: #fff; font-size: 15px; }
+    .story-reply-form { display: flex; flex: 1 1 140px; align-items: center; gap: 8px; min-width: 0; padding: 4px 5px 4px 14px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 999px; background: rgb(21 27 31 / 94%); }
+    .story-reply-input { flex: 1; min-width: 0; padding: 8px 0; border: 0; outline: 0; background: transparent; color: #fff; font-size: 15px; }
     .story-reply-input::placeholder { color: rgb(255 255 255 / 66%); }
-    .story-reply-send { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border: 0; border-radius: 50%; background: #0866ff; color: #fff; cursor: pointer; }
+    .story-reply-send { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #cfd8dc; cursor: pointer; }
     .story-reply-send:disabled { opacity: .6; cursor: default; }
     .story-reply-send svg { width: 20px; height: 20px; fill: currentColor; }
     .story-reply-status { position: absolute; right: 14px; bottom: calc(100% + 6px); color: #fff; font-size: 13px; font-weight: 600; text-shadow: 0 1px 6px rgb(0 0 0 / 60%); }
+    @media (max-width: 390px) { .story-footer { gap: 5px; padding-right: 8px; padding-left: 8px; } .story-like-btn, .story-share-btn, .story-quick-reaction { width: 42px; height: 42px; flex-basis: 42px; } }
 
     /* ============ FEED — INSTAGRAM POSTS ============ */
     .feed-shell { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -755,7 +824,7 @@
     /* An unplayable clip keeps its frame; the notice lies over the bottom of it so the video stays a video. */
     .post-media-fallback.post-media-overlay { position: absolute; top: auto; right: 0; bottom: 0; left: 0; padding: 22px 14px 14px; background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, .35) 70%, transparent); color: #fff; }
     .post-media-fallback.post-media-overlay button { background: var(--blue); }
-    .ig-post-bar { display: flex; align-items: center; gap: 14px; padding: 8px 10px 2px; }
+    .ig-post-bar { display: flex; align-items: center; gap: clamp(10px, 3vw, 18px); padding: 8px 10px 2px; }
     .ig-icon-button { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
     .ig-icon-button:hover { filter: none; opacity: .6; }
     .ig-icon-button:disabled { opacity: .4; cursor: default; }
@@ -763,6 +832,33 @@
     .ig-like.is-on { color: #ed4956; }
     .ig-like.is-on svg, .ig-save.is-on svg { fill: currentColor; }
     .ig-save { margin-left: auto; }
+    .ig-repost.is-on { color: var(--blue); }
+    .ig-social-proof { display: flex; align-items: center; gap: 9px; min-height: 28px; margin: 4px 14px 0; color: var(--text); font-size: 14px; line-height: 1.3; }
+    button.ig-social-proof { width: fit-content; max-width: calc(100% - 28px); padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; }
+    button.ig-social-proof:hover { opacity: .78; }
+    .ig-liked-avatars { display: flex; flex: 0 0 auto; padding-left: 2px; }
+    .ig-liked-avatar { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; overflow: hidden; margin-left: -3px; border: 2px solid var(--surface); border-radius: 50%; background: color-mix(in srgb, var(--blue) 28%, var(--surface)); color: var(--text); font-size: 10px; font-weight: 700; }
+    .ig-liked-avatar:first-child { margin-left: 0; }
+    .ig-liked-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ig-social-proof strong { font-weight: 700; }
+    .post-likers-dialog { width: min(460px, calc(100vw - 28px)); max-height: min(78dvh, 680px); padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: 0 18px 60px rgb(0 0 0 / 45%); }
+    .post-likers-dialog::backdrop { background: rgb(0 0 0 / 62%); }
+    .post-likers-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .post-likers-head h2 { margin: 0; font-size: 18px; }
+    .post-likers-close { width: 36px; height: 36px; flex: 0 0 36px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
+    .post-likers-status { margin: 0; padding: 10px 18px 0; color: var(--muted); font-size: 13px; }
+    .post-likers-list { display: grid; gap: 2px; max-height: calc(min(78dvh, 680px) - 90px); padding: 8px 10px 14px; overflow-y: auto; overscroll-behavior: contain; }
+    .post-liker-row { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 7px 6px; }
+    .post-liker-avatar { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--blue) 25%, var(--surface)); color: var(--text); font-size: 16px; font-weight: 700; }
+    .post-liker-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .post-liker-name { flex: 1; min-width: 0; overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .post-liker-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+    .post-liker-actions button { min-height: 34px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--blue) 12%, var(--surface)); color: var(--text); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+    .post-liker-actions button:disabled { opacity: .55; cursor: default; }
+    .post-liker-actions .post-liker-message { border-color: transparent; background: var(--blue); color: #fff; }
+    .reel-likers { position: absolute; right: 62px; bottom: calc(25px + env(safe-area-inset-bottom)); left: 12px; z-index: 2; min-height: 28px; margin: 0; color: #fff; font-size: 12px; text-shadow: 0 1px 5px #000; }
+    .reel-likers .ig-liked-avatar { width: 22px; height: 22px; flex-basis: 22px; border-color: rgb(20 20 20 / 80%); }
+    .ig-post-date { margin: 5px 14px 0; color: var(--muted); font-size: 12px; }
     .ig-count { font-size: 14px; font-weight: 600; }
     .ig-post-caption { margin: 4px 14px 0; font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
     .ig-caption-author { margin-right: 5px; font-weight: 600; }
@@ -787,6 +883,11 @@
     body.reels-mode #appSection { display: block; margin: 0; padding: 0; }
     body.reels-mode #appSection > :not(#reelsScreen) { display: none !important; }
     body.reels-mode #reelsScreen { display: block; }
+    body.reels-mode .bottom-nav { display: none !important; }
+    body.reels-mode { overflow: hidden; background: #050505; }
+    .reels-topbar { position: absolute; z-index: 5; top: max(8px, env(safe-area-inset-top)); right: 12px; left: 12px; display: flex; justify-content: space-between; pointer-events: none; }
+    .reels-topbar button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / 18%); color: #fff; font: 34px/1 system-ui; text-shadow: 0 1px 5px #000; cursor: pointer; pointer-events: auto; }
+    .reels-topbar button:active { transform: scale(.94); }
     .reels-status { position: absolute; z-index: 2; top: 50%; right: 22px; left: 22px; margin: 0; color: #fff; text-align: center; transform: translateY(-50%); }
     .reels-list { width: 100%; height: 100%; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
     .reels-list::-webkit-scrollbar { display: none; }
@@ -796,10 +897,13 @@
     .reel-sponsored-content .promoted-image { max-height: 48dvh; object-fit: cover; }
     .reel-sponsored-content .promoted-flag { color: #d4c8ff; border-color: #a99bff; background: #5141a7; }
     .reel-sponsored-content .promoted-headline { color: #fff; }
-    .reel-video-wrap { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; max-width: none; overflow: hidden; }
+    /* .ig-post .post-video-wrap has higher selector weight than the general
+       reel rule above. Override it here so the video fills the reel viewport
+       instead of becoming a surface-colored panel in the card flow. */
+    .ig-post .reel-video-wrap { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; max-width: none; overflow: hidden; background: #050505; }
     .reel-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; margin: 0; border-radius: 0; object-fit: cover; background: #050505; }
     .reel-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 64%), transparent 23%, transparent 54%, rgb(0 0 0 / 76%)); }
-    .reel-head { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); right: 12px; left: 12px; display: flex; align-items: center; gap: 9px; min-width: 0; color: #fff; }
+    .reel-head { position: absolute; z-index: 2; right: 66px; bottom: calc(58px + env(safe-area-inset-bottom)); left: 14px; display: flex; align-items: center; gap: 9px; min-width: 0; color: #fff; }
     .reel-author-ring { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; padding: 2px; border-radius: 50%; background: conic-gradient(#f9ce34, #ee2a7b 45%, #6228d7 75%, #f9ce34); }
     .reel-author-avatar { display: grid; width: 100%; height: 100%; place-items: center; overflow: hidden; border: 2px solid #111; border-radius: 50%; background: #343434; color: #fff; font-size: 15px; font-weight: 700; }
     .reel-author-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -809,7 +913,7 @@
     .reel-audio { font-size: 12px; }
     .reel-head-action { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 0; border-radius: 50%; background: rgb(0 0 0 / 20%); color: #fff; cursor: pointer; }
     .reel-head-action svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-    .reel-actions { position: absolute; z-index: 2; right: 10px; bottom: calc(96px + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 16px; }
+    .reel-actions { position: absolute; z-index: 2; right: 10px; bottom: calc(26px + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 16px; }
     .reel-like-burst { position: absolute; z-index: 3; top: 50%; left: 50%; display: grid; width: 104px; height: 104px; place-items: center; color: #fff; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.35); }
     .reel-like-burst svg { width: 100%; height: 100%; fill: #ff304f; stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 2px 12px #0008); }
     .reel-like-burst.play { animation: reel-like-pop .8s ease-out forwards; }
@@ -819,7 +923,7 @@
     .reel-action.is-on { color: #ff4d73; }
     .reel-action.is-on svg { fill: currentColor; }
     .reel-action-count { min-height: 14px; font-size: 11px; font-weight: 750; }
-    .reel-caption { position: absolute; z-index: 2; right: 60px; bottom: calc(84px + env(safe-area-inset-bottom)); left: 14px; margin: 0; color: #fff; font-size: 14px; line-height: 1.4; text-shadow: 0 1px 4px rgb(0 0 0 / 85%); overflow-wrap: anywhere; }
+    .reel-caption { position: absolute; z-index: 2; right: 60px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 14px; margin: 0; color: #fff; font-size: 14px; line-height: 1.4; text-shadow: 0 1px 4px rgb(0 0 0 / 85%); overflow-wrap: anywhere; }
     .reel-caption .ig-caption-author { display: inline; }
     .reel-caption .ig-caption-short, .reel-caption .ig-caption-full { display: inline; }
     .reel-caption .ig-more { color: rgb(255 255 255 / 80%); }
@@ -828,7 +932,7 @@
     .reel-comments .ig-comments { display: grid; gap: 8px; }
     .reel-comments .ig-comments.hidden { display: grid; }
     .reel-comments .ig-comment { margin: 0; }
-    .reel-comments .ig-comment-form { position: fixed; z-index: 5; right: 0; bottom: calc(60px + env(safe-area-inset-bottom)); left: 0; display: none; padding: 8px 12px; background: var(--surface); }
+    .reel-comments .ig-comment-form { position: fixed; z-index: 5; right: 0; bottom: env(safe-area-inset-bottom); left: 0; display: none; padding: 8px 12px; background: var(--surface); }
     .reel-card.reel-comments-open .reel-comment-form { display: flex; }
     .reel-comment-close { position: sticky; top: 0; float: right; border: 0; background: none; color: var(--text); font-size: 22px; cursor: pointer; }
     .reel-ended { position: absolute; z-index: 3; inset: 0; display: none; align-content: center; justify-items: center; gap: 12px; background: rgb(0 0 0 / 44%); }
@@ -837,9 +941,30 @@
     .reel-watch-more { display: flex; align-items: center; gap: 8px; padding: 13px 18px; }
     .reel-watch-again { padding: 6px 12px; background: transparent !important; color: #fff !important; text-shadow: 0 1px 4px #000; }
     .reel-list-empty { display: grid; height: 100%; padding: 24px; place-items: center; color: #fff; text-align: center; }
+    /* Reels are a full-screen surface, not a centered feed card. Explicitly
+       detach the viewport layer from the app's max-width content container;
+       this also prevents the previous page from showing around a narrow clip. */
+    body.reels-mode #reelsScreen { position: fixed !important; z-index: 1000 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; display: block !important; width: auto !important; min-width: 100% !important; max-width: none !important; height: 100dvh !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; transform: none !important; }
+    body.reels-mode #reelsList { position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: auto !important; min-width: 100% !important; max-width: none !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; transform: none !important; }
+    body.reels-mode #reelsList > .reel-card { position: relative !important; width: 100% !important; min-width: 100% !important; max-width: none !important; height: 100% !important; min-height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; transform: none !important; }
+    body.reels-mode #reelsList > .reel-card > .reel-video-wrap { position: absolute !important; z-index: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: auto !important; min-width: 100% !important; max-width: none !important; height: 100% !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
+    body.reels-mode #reelsList > .reel-card > .reel-video-wrap > .reel-video { position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: 100% !important; min-width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; margin: 0 !important; padding: 0 !important; object-fit: cover !important; transform: none !important; }
+    /* Reel headers are <header> elements too, so the app-wide sticky header
+       styles were leaking a solid surface and oversized padding into them on
+       Android WebView. Keep only the compact author/audio row over the video. */
+    body.reels-mode #reelsList > .reel-card > .reel-head {
+      position: absolute !important; inset: auto 66px calc(58px + env(safe-area-inset-bottom)) 14px !important;
+      z-index: 2 !important; display: flex !important; width: auto !important; height: auto !important;
+      min-height: 0 !important; max-height: max-content !important; margin: 0 !important; padding: 0 !important;
+      overflow: visible !important; border: 0 !important; border-radius: 0 !important;
+      background: transparent !important; box-shadow: none !important; transform: none !important;
+    }
+    body.reels-mode #reelsList > .reel-card > .reel-head > * { flex-shrink: 0; }
+    body.reels-mode #reelsList > .reel-card > .reel-head > .reel-headline { flex: 1 1 auto; min-width: 0; }
     @media (min-width: 700px) {
-      body.reels-mode #reelsScreen { display: grid; place-items: center; }
-      .reels-list { width: min(100%, 480px); border-radius: 10px; }
+      /* A centered 480px reel left the previous screen visible beside it. */
+      body.reels-mode #reelsScreen { position: fixed; z-index: 20; inset: 0; display: block; width: 100vw; height: 100dvh; }
+      .reels-list { width: 100%; max-width: none; border-radius: 0; }
       .reel-card { height: 100dvh; }
     }
     .post-menu-dialog { width: min(340px, 92vw); padding: 8px; border: 0; border-radius: 14px; background: var(--surface); color: var(--text); }
@@ -878,7 +1003,7 @@
     .channel-meta { display: grid; gap: 5px; justify-items: end; }
     .channel-time { font-size: 12px; font-weight: 600; color: var(--blue); }
     .channel-time.read { color: var(--muted); font-weight: 400; }
-    .channel-unread { min-width: 20px; padding: 1px 5px; border-radius: 999px; background: #6254d9; color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
+    .channel-unread { min-width: 20px; padding: 1px 5px; border-radius: 999px; background: #7765e8; color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
     .channels-empty { padding: 12px 2px; color: var(--muted); font-size: 14px; }
     .story-form-dialog { width: min(460px, 94vw); padding: 20px; border: 0; border-radius: 16px; background: var(--surface); color: var(--text); }
     .story-form-dialog::backdrop { background: rgb(0 0 0 / 65%); }
@@ -1327,7 +1452,7 @@
       min-width: 18px;
       padding: 1px 5px;
       border-radius: 999px;
-      background: #6254d9;
+      background: #7765e8;
       color: #fff;
       font-size: 10px;
       font-weight: 700;
@@ -1410,22 +1535,24 @@
       .you-details { margin-left: auto; margin-right: auto; max-width: 620px; }
     }
   </style>
-  <script type="module" crossorigin src="/assets/main-iYZeefml.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/index-GJ5PbhnZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabase-CGn_5gnq.js">
-  <link rel="modulepreload" crossorigin href="/assets/offline-banner-BB_xpNWU.js">
-  <link rel="modulepreload" crossorigin href="/assets/profile-identity-xYECibgt.js">
-  <link rel="modulepreload" crossorigin href="/assets/chat-organize-RACOswDj.js">
-  <link rel="modulepreload" crossorigin href="/assets/offline-store-DwnENRt3.js">
-  <link rel="modulepreload" crossorigin href="/assets/company-directory-D0xXYR2w.js">
-  <link rel="modulepreload" crossorigin href="/assets/staff-verification-BllWM_JZ.js">
-  <link rel="modulepreload" crossorigin href="/assets/promotions-DfBovMFs.js">
-  <link rel="stylesheet" crossorigin href="/assets/offline-banner-BFBmpa7B.css">
+  <script type="module" crossorigin src="/assets/main-DaxN5tVA.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-DaKOjhqt.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-BsroaPdf.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-1ExBtk0x.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabase-D6o4bOde.js">
+  <link rel="modulepreload" crossorigin href="/assets/offline-banner-WF-gBRW1.js">
+  <link rel="modulepreload" crossorigin href="/assets/profile-identity-DicoBvRH.js">
+  <link rel="modulepreload" crossorigin href="/assets/chat-organize-bRdRge5-.js">
+  <link rel="modulepreload" crossorigin href="/assets/offline-store-DjoQFWCz.js">
+  <link rel="modulepreload" crossorigin href="/assets/company-directory-0nWEIXvX.js">
+  <link rel="modulepreload" crossorigin href="/assets/staff-verification-6eymyzkz.js">
+  <link rel="modulepreload" crossorigin href="/assets/promotions-CMFgdSVI.js">
+  <link rel="stylesheet" crossorigin href="/assets/offline-banner-Bag5Wzp0.css">
   <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
   <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
 </head>
 
-<body>
+<body class="auth-start-screen">
   <header>
     <div class="brand-stack">
       <h1>campus connect</h1>
@@ -1458,7 +1585,10 @@
           </select>
           <button id="install-app-button" class="secondary" type="button" data-install-app data-i18n="Install app">Install app</button>
           <button id="biometric-lock-toggle" class="secondary" type="button" hidden>Turn on fingerprint / face lock</button>
-          <small>Optional: lock Campus Connect with the fingerprint or face unlock already set up on this phone. Android decides which enrolled method is available to apps; a PIN is offered when biometrics are unavailable. Your biometric data stays on the phone.</small>
+          <small>Set up a fingerprint or face first in phone Settings → Security &amp; privacy. Campus Connect asks Android to verify it; biometric data stays on this phone. You can use a Campus Connect PIN instead.</small>
+          <button id="adPrivacyOptionsButton" class="secondary" type="button" data-i18n="Advertising privacy choices">Advertising privacy choices</button>
+          <p id="adPrivacyOptionsStatus" class="muted" role="status" aria-live="polite"></p>
+          <a href="/#profile">Open all settings: account, privacy, appearance and chats</a>
         </div>
       </details>
     </div>
@@ -1470,8 +1600,37 @@
     <!-- Signing in is an option on this page, not a wall: the form stays folded
          until somebody asks for it, and once he is in it does not come back. -->
     <div id="authEntry" class="auth-entry">
-      <button id="authEntryLogin" type="button" data-i18n="Log in">Log in</button>
-      <button id="authEntryRegister" class="secondary" type="button" data-i18n="Register">Register</button>
+      <div id="authWelcomeStage" class="auth-welcome">
+        <img src="/icons/icon-192.png" alt="Campus Connect">
+        <div class="auth-welcome-copy">
+          <h2 data-i18n="Welcome to Campus Connect">Welcome to Campus Connect</h2>
+          <p>Read our <a href="/privacy.html">Privacy Policy</a>. Continue to verify your phone number and create your Campus Connect account.</p>
+        </div>
+        <button id="agreeContinueButton" type="button" data-i18n="Agree and continue">Agree and continue</button>
+      </div>
+      <div id="phoneEntryStage" class="phone-entry-stage" hidden>
+        <div class="phone-entry-top">
+          <button id="phoneStartBack" type="button" aria-label="Back">‹</button>
+          <span aria-hidden="true">⋮</span>
+        </div>
+        <h2 data-i18n="Enter your phone number">Enter your phone number</h2>
+        <p class="muted" data-i18n="We'll verify this number by SMS. You can add your profile requirements after entering the app.">We'll verify this number by SMS. You can add your profile requirements after entering the app.</p>
+        <form id="phoneStartForm">
+          <label class="hidden" for="phoneStartCountryCode" data-i18n="Country calling code">Country calling code</label>
+          <div class="phone-input-row">
+            <input id="phoneStartCountryCode" type="tel" autocomplete="tel-country-code" inputmode="tel"
+                   value="+254" maxlength="4" pattern="\+[1-9]\d{0,2}" aria-label="Country calling code">
+            <input id="phoneStartNumber" type="tel" autocomplete="tel-national" inputmode="numeric"
+                   placeholder="Phone number" maxlength="14" pattern="[0-9]{4,14}" aria-label="Phone number" required>
+          </div>
+          <button id="phoneStartSubmit" type="submit" data-i18n="Continue">Continue</button>
+          <p id="phoneStartStatus" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="auth-entry-alternatives">
+          <button id="authEntryLogin" class="secondary" type="button" data-i18n="Log in another way">Log in another way</button>
+          <button id="authEntryRegister" class="secondary" type="button" data-i18n="Other registration options">Other registration options</button>
+        </div>
+      </div>
     </div>
     <section id="authSection" class="card hidden">
       <button id="authCloseButton" class="auth-close" type="button" aria-label="Close" data-i18n-aria-label="Close">×</button>
@@ -1490,8 +1649,9 @@
 
         <label for="loginMethod" data-i18n="Sign-in method">Sign-in method</label>
         <select id="loginMethod">
-          <option value="email-password" data-i18n="Email and password">Email and password</option>
           <option value="phone" data-i18n="Phone number and password">Phone number and password</option>
+          <option value="email-password" data-i18n="Email and password">Email and password</option>
+          <option value="phone-code" data-i18n="Phone number + SMS code">Phone number + SMS code</option>
         </select>
 
         <div id="emailLoginFields">
@@ -1527,6 +1687,13 @@
 
         <button id="loginSubmitButton" type="submit" data-i18n="Log in">Log in</button>
         <p id="loginStatus" class="status" role="status"></p>
+        <p id="phoneSmsHelp" class="auth-help hidden">
+          <button id="phoneSmsUseEmail" type="button">Switch to email sign-in</button>
+        </p>
+        <p id="phoneLoginLinkHelp" class="auth-help hidden">
+          If you created this account with email, sign in with email first. Then open Settings → Sign-in methods, add this phone, and verify it by SMS. After that, both sign-in methods use the same Campus Connect password.
+          <button id="phoneLoginUseEmail" type="button">Switch to email sign-in</button>
+        </p>
         <p class="auth-help hidden" id="resendEmailLogin">
           <button id="resendEmailLoginLink" type="button" data-i18n="Resend sign-in link">Resend sign-in link</button>
         </p>
@@ -1538,12 +1705,13 @@
       <form id="registerForm" class="hidden">
         <h3 data-i18n="Create your account">Create your account</h3>
         <p class="muted" data-i18n="Use one Campus Connect account everywhere. Choose your student, lecturer, staff or company role, then add its registration details here or later in your profile.">Use one Campus Connect account everywhere. Choose your student, lecturer, staff or company role, then add its registration details here or later in your profile.</p>
+        <p class="muted">Sign in only to your own account. Staff or lecturer access requires your own details and any required document review; the app cannot grant access to another person’s account.</p>
         <label for="registerMethod" data-i18n="Registration method">Registration method</label>
         <select id="registerMethod">
           <option value="email" data-i18n="Email and password">Email and password</option>
           <option value="phone" data-i18n="Phone number">Phone number</option>
         </select>
-        <p class="muted" data-i18n="Use the same email address or phone number and password when you log in.">Use the same email address or phone number and password when you log in.</p>
+        <p class="muted">You can register with your Gmail address and Campus Connect password, or with your phone number. To use both on one account, verify and link the other sign-in method in your profile after registration.</p>
 
         <label for="registerName" data-i18n="Full name">Full name</label>
         <input id="registerName" type="text" maxlength="80"
@@ -1803,7 +1971,7 @@
           <h2 data-i18n="About Campus Connect">About Campus Connect</h2>
           <p data-i18n="Share updates, find people, chat and call on campus.">Share updates, find people, chat and call on campus.</p>
           <p class="app-owner-name">Developed by Josh Chimal Akim · BSc Computer Science, Kabarak University</p>
-          <p class="muted" id="appVersionLine">Campus Connect v2.27</p>
+        <p class="muted" id="appVersionLine">Campus Connect v2.97</p>
           <p class="muted" id="storageLine">Campus Connect keeps its media on this phone.</p>
           <p class="muted"><small id="storageNote"></small></p>
           <button type="button" class="secondary" id="clearSavedMedia" hidden data-i18n="Clear saved media">Clear saved media</button>
@@ -1912,6 +2080,59 @@
               </select>
               <small data-i18n="An app admin checks your claim before this role is given. While a lecturer claim waits, the university system stays closed to you until you send your documents and an admin accepts them.">An app admin checks your claim before this role is given. While a lecturer claim waits, the university system stays closed to you until you send your documents and an admin accepts them.</small>
             </div>
+          </fieldset>
+          <fieldset id="signInMethodsFields" class="you-fieldset">
+            <legend>Sign-in methods</legend>
+            <p class="muted">Use your Gmail address and Campus Connect password, or a phone number verified by SMS with the same password. These sign-in details stay private and are not shown on your profile.</p>
+            <p id="signInEmailState" class="muted" role="status"></p>
+            <div id="addSignInEmailFields" hidden>
+              <label for="signInEmailInput">Add a Gmail / email sign-in</label>
+              <input id="signInEmailInput" type="email" maxlength="254" autocomplete="email">
+              <button id="sendSignInEmailChange" type="button">Send email verification link</button>
+            </div>
+            <p id="signInPhoneState" class="muted" role="status"></p>
+            <button id="changeSignInPhoneButton" type="button" hidden>Change linked phone number</button>
+            <div id="addSignInPhoneFields" hidden>
+              <label for="signInPhoneCountryCode">New phone sign-in number</label>
+              <div class="phone-input-row">
+                <input id="signInPhoneCountryCode" type="tel" autocomplete="tel-country-code" inputmode="tel"
+                       value="+254" maxlength="4" pattern="\+[1-9]\d{0,2}" aria-label="Country calling code">
+                <input id="signInPhoneNumber" type="tel" autocomplete="tel-national" inputmode="numeric"
+                       placeholder="712345678" maxlength="14" pattern="[0-9]{4,14}" aria-label="Phone number">
+              </div>
+              <p class="muted">Your current number stays active until you verify the SMS code sent to the new number.</p>
+              <button id="sendSignInPhoneCode" type="button">Send SMS verification code</button>
+              <button id="cancelSignInPhoneChange" type="button">Cancel</button>
+              <div id="signInPhoneCodeFields" hidden>
+                <label for="signInPhoneCode">SMS verification code</label>
+                <input id="signInPhoneCode" type="text" inputmode="numeric" autocomplete="one-time-code"
+                       maxlength="6" pattern="[0-9]{6}">
+                <button id="confirmSignInPhoneCode" type="button">Verify and link phone</button>
+              </div>
+            </div>
+            <p id="signInMethodStatus" class="status" role="status"></p>
+          </fieldset>
+          <fieldset id="changePasswordFields" class="you-fieldset">
+            <legend>Change password</legend>
+            <p class="muted">Confirm your current password, then choose a new password. It will apply to both your linked email and phone sign-ins.</p>
+            <label for="currentAccountPassword">Current password</label>
+            <input id="currentAccountPassword" type="password" autocomplete="current-password">
+            <label for="newAccountPassword">New password</label>
+            <input id="newAccountPassword" type="password" autocomplete="new-password">
+            <label for="confirmAccountPassword">Confirm new password</label>
+            <input id="confirmAccountPassword" type="password" autocomplete="new-password">
+            <button id="changeAccountPasswordButton" type="button">Update password</button>
+            <p id="changeAccountPasswordStatus" class="status" role="status"></p>
+          </fieldset>
+          <fieldset id="deleteAccountFields" class="you-fieldset">
+            <legend>Delete account</legend>
+            <p class="muted">Permanently delete your Campus Connect account and account media. This cannot be undone. Your current password is required.</p>
+            <label for="deleteAccountPassword">Current password</label>
+            <input id="deleteAccountPassword" type="password" autocomplete="current-password" maxlength="200">
+            <label for="deleteAccountConfirmation">Type DELETE to confirm</label>
+            <input id="deleteAccountConfirmation" type="text" autocomplete="off" maxlength="6">
+            <button id="deleteAccountButton" class="danger-action" type="button">Delete my account</button>
+            <p id="deleteAccountStatus" class="status" role="status"></p>
           </fieldset>
           <fieldset id="youPrivacyFields" class="you-fieldset">
             <legend data-i18n="Privacy">Privacy</legend>
@@ -2056,8 +2277,8 @@
           <label for="storyText" data-i18n="Write something">Write something</label>
           <textarea id="storyText" maxlength="500" placeholder="What are you up to?" data-i18n-placeholder="What are you up to?"></textarea>
           <label for="storyMedia" data-i18n="Add a photo or video (optional)">Add a photo or video (optional)</label>
-          <input id="storyMedia" type="file" accept="image/*,video/*">
-          <p class="muted">Videos can be up to 10 minutes and 500 MiB. Photos can be up to 50 MiB.</p>
+          <input id="storyMedia" type="file" accept="image/*,video/*" multiple>
+          <p id="storyMediaSelectionCount" class="muted" role="status">Choose up to 30 photos, or one video. Videos can be up to 10 minutes and 500 MiB; each photo can be up to 50 MiB.</p>
           <div class="story-form-actions">
             <button id="storyFormCancel" class="secondary" type="button" data-i18n="Cancel">Cancel</button>
             <button id="publishStoryButton" type="submit" data-i18n="Share status">Share status</button>
@@ -2095,7 +2316,7 @@
         <summary><span data-i18n="Create a post">Create a post</span><span class="post-composer-hint" data-i18n="School · people · world">School · people · world</span></summary>
         <div class="post-composer-content">
         <form id="postForm">
-          <label for="postText" data-i18n="What's happening on campus?">What's happening on campus?</label>
+          <label for="postText" data-i18n="Caption (optional)">Caption (optional)</label>
           <textarea id="postText" maxlength="5000"
                     placeholder="Share something with your classmates..." data-i18n-placeholder="Share something with your classmates..."></textarea>
 
@@ -2111,12 +2332,14 @@
             <label for="mediaUpload">Add photos or short videos (up to 10)</label>
             <input id="mediaUpload" type="file" accept="image/*,video/*" multiple>
             <p id="postMediaPickerNote" class="post-media-picker-note">Select several items at once. Photos and videos will appear together in a swipeable post.</p>
+            <p class="post-media-picker-note">Tap <strong>Edit</strong> to rotate or adjust a photo or video. Edited copies get a Campus Connect mark that stays when posted or downloaded.</p>
             <div id="postMediaPreviews" class="post-media-previews" aria-live="polite"></div>
           </div>
 
           <p class="muted" data-i18n="World posts and their photos or videos are public. Other posts are limited to the audience you choose.">World posts and their photos or videos are public. Other posts are limited to the audience you choose.</p>
 
           <button id="publishButton" type="submit">Publish post</button>
+          <button id="discardPostDraft" class="secondary" type="button" hidden>Discard saved draft</button>
           <p id="postStatus" class="status" role="status"></p>
         </form>
         </div>
@@ -2131,15 +2354,40 @@
         <p id="feedStatus" class="status" role="status"></p>
         <div id="promotedList" class="promoted-list" hidden></div>
         <div id="feed"></div>
+        <button id="loadOlderPostsButton" class="secondary" type="button" hidden>Load older posts</button>
       </section>
 
       <section id="reelsScreen" aria-label="Reels" data-i18n-aria-label="Reels">
+        <div class="reels-topbar" aria-label="Reels navigation">
+          <button id="reelsBackButton" type="button" aria-label="Back to updates">‹</button>
+          <button id="reelsCreateButton" type="button" aria-label="Create a post">＋</button>
+        </div>
         <p id="reelsStatus" class="reels-status status" role="status" aria-live="polite"></p>
         <div id="reelsList" class="reels-list" aria-label="Campus Connect Reels"></div>
       </section>
     </section>
 
   </main>
+
+  <dialog id="mediaEditDialog" class="media-editor-dialog" aria-labelledby="mediaEditTitle">
+    <div class="media-editor-title">
+      <h2 id="mediaEditTitle" data-i18n="Edit media">Edit media</h2>
+      <button id="mediaEditClose" class="media-editor-close" type="button" aria-label="Close editor">×</button>
+    </div>
+    <div id="mediaEditorPreview" class="media-editor-preview"></div>
+    <div class="media-editor-controls">
+      <label class="media-editor-range"><span data-i18n="Brightness">Brightness</span><input id="mediaEditBrightness" type="range" min="50" max="150" value="100"><output>100%</output></label>
+      <label class="media-editor-range"><span data-i18n="Contrast">Contrast</span><input id="mediaEditContrast" type="range" min="50" max="150" value="100"><output>100%</output></label>
+      <label class="media-editor-range"><span data-i18n="Color">Color</span><input id="mediaEditSaturation" type="range" min="0" max="200" value="100"><output>100%</output></label>
+    </div>
+    <p class="media-editor-brand-note">Your edited copy includes a Campus Connect mark that stays on the media when it is posted or downloaded.</p>
+    <div class="media-editor-actions">
+      <button id="mediaEditRotate" class="secondary" type="button" data-i18n="Rotate">Rotate</button>
+      <button id="mediaEditCancel" class="secondary" type="button" data-i18n="Cancel">Cancel</button>
+      <button id="mediaEditApply" type="button" data-i18n="Apply edit">Apply edit</button>
+    </div>
+    <p id="mediaEditStatus" class="status" role="status" aria-live="polite"></p>
+  </dialog>
 
   <nav class="bottom-nav" aria-label="Main navigation" hidden>
     <a href="/#stories" data-destination="updates">
@@ -2171,6 +2419,15 @@
           data-i18n-aria-label="Post options">
     <div id="postMenuOptions" class="post-menu-options"></div>
     <button id="postMenuCancel" class="post-menu-cancel" type="button" data-i18n="Cancel">Cancel</button>
+  </dialog>
+
+  <dialog id="postLikersDialog" class="post-likers-dialog" aria-labelledby="postLikersTitle">
+    <div class="post-likers-head">
+      <h2 id="postLikersTitle" data-i18n="Liked by">Liked by</h2>
+      <button id="postLikersClose" class="post-likers-close" type="button" aria-label="Close" data-i18n-aria-label="Close">×</button>
+    </div>
+    <p id="postLikersStatus" class="post-likers-status" role="status" aria-live="polite"></p>
+    <div id="postLikersList" class="post-likers-list"></div>
   </dialog>
 
   <dialog id="storyViewer" class="story-viewer story-viewer--full" aria-label="Student status"
@@ -2223,6 +2480,10 @@
       </button>
       <div id="storyFooter" class="story-footer" hidden>
         <p id="storyReplyStatus" class="story-reply-status" role="status"></p>
+        <button id="storyViewersButton" class="story-viewers-button" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <span data-i18n="Viewed by">Viewed by</span><span id="storyViewersCount">0</span>
+        </button>
         <button id="storyLikeButton" class="story-like-btn" type="button" aria-pressed="false"
                 aria-label="Like this status" data-i18n-aria-label="Like this status">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2230,22 +2491,34 @@
           </svg>
           <span id="storyLikeCount" class="story-like-count"></span>
         </button>
-        <button id="storyReactButton" class="story-react-btn" type="button"
-                aria-label="React with an emoji" data-i18n-aria-label="React with an emoji">😊</button>
-        <div id="storyReactionRow" class="story-reaction-row" hidden role="menu" aria-label="React"></div>
         <form id="storyReplyForm" class="story-reply-form">
           <input id="storyReplyInput" class="story-reply-input" type="text" maxlength="5000" autocomplete="off"
                  placeholder="Reply…" data-i18n-placeholder="Reply…"
                  aria-label="Reply to this status" data-i18n-aria-label="Reply to this status">
           <button id="storyReplySend" class="story-reply-send" type="submit"
                   aria-label="Send reply" data-i18n-aria-label="Send reply">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12l16-8-6 16-3-6-7 2Z" />
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6-7 2Z" /></svg>
           </button>
         </form>
+        <button class="story-quick-reaction" type="button" data-story-emoji="❤️" aria-label="Send heart reaction">❤️</button>
+        <button class="story-quick-reaction" type="button" data-story-emoji="😂" aria-label="Send laughing reaction">😂</button>
+        <button id="storyShareButton" class="story-share-btn" type="button" aria-label="Share this status">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13v13M20 7 9 18"/><path d="M17 4l3 3-3 3M4 17l3 3-3 3" transform="translate(0 -1)"/></svg>
+        </button>
+        <button id="storyReactButton" class="story-react-btn" type="button"
+                aria-label="React with an emoji" data-i18n-aria-label="React with an emoji">😊</button>
+        <div id="storyReactionRow" class="story-reaction-row" hidden role="menu" aria-label="React"></div>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="storyViewersDialog" class="post-likers-dialog" aria-labelledby="storyViewersTitle">
+    <div class="post-likers-head">
+      <h2 id="storyViewersTitle" data-i18n="Status viewers">Status viewers</h2>
+      <button id="storyViewersClose" class="post-likers-close" type="button" aria-label="Close" data-i18n-aria-label="Close">×</button>
+    </div>
+    <p id="storyViewersStatus" class="post-likers-status" role="status" aria-live="polite"></p>
+    <div id="storyViewersList" class="post-likers-list"></div>
   </dialog>
 
   <dialog id="passwordResetDialog" class="story-viewer" aria-labelledby="passwordResetTitle">
@@ -2413,9 +2686,9 @@
       window.setTimeout(speak, 30000);
     })();
   </script>
-
+
   <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-DheqyrVE.js"></script>
-  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/main-legacy-jhB7qRTu.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-BNVdk_Zp.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/main-legacy-yfhfL_FQ.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
 </body>
 </html>
