@@ -1,0 +1,40 @@
+/* Everything here takes the website out of the app and puts the phone in:
+   no grey rectangle under a tap, no glow when a list reaches its end, and
+   nothing the student can select but real text - the bars, buttons and
+   labels are furniture, not a page. It says nothing about the pinch zoom,
+   which is switched off where the WebView itself and on every page's
+   viewport is written. */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    overscroll-behavior: none;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+button,
+nav,
+header,
+label,
+summary,
+.bottom-nav,
+.bottom-nav * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* A number in a message or a class code in a post still deserves the
+   phone's own selection - an app is allowed to be copied from. */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
